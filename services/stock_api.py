@@ -27,19 +27,15 @@ class Stock:
             self.stock = yf.Ticker(stock_code)
             info = self.stock.info or {}
             self.name = info.get("longName") or info.get("shortName") or code
-            self.history = self.stock.history(period=period, interval=interval)
-            self.history = self.history.drop(columns=["Dividends", "Stock Splits"])
+            self.history = self.stock.history(period=period, interval=interval).drop(columns=["Dividends", "Stock Splits"])
         except StockNameError:
             print("Stock Not Found.")
         except Exception as e:
             print(f"An error occur: <{e}>")
+    
 
-
-def main():
+if __name__ == "__main__":
     stock = Stock()
     stock.set_ticker("KO")
     print(stock.name)
     print(stock.history)
-
-if __name__ == "__main__":
-    main()
