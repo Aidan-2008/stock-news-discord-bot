@@ -4,9 +4,7 @@ import dotenv
 from google import genai
 from google.genai import types
 from google.genai.errors import APIError
-from pandas.core.computation.parsing import ParseState
-from news_scraper import fetch_news_rss, format_news_for_ai
-from stock_api import Stock
+
 
 
 class APINotFound(Exception):
@@ -20,13 +18,16 @@ class GeneratedResponseError(Exception):
 
 dotenv.load_dotenv()
 class GeminiStockAdvisor:
-    def __init__(self, model: str = "gemini-3.8-flash", code="AAPL"):
+    def __init__(self, Stock, NewsScraper, model: str = "gemini-3.8-flash", code="AAPL"):
+        
+        self.stock = Stock()
+        self.news = NewsScraper()
+        
         api_key = os.getenv("GEMINI_API_KEY")
         if not api_key:
             raise APINotFound
         self.client = genai.Client(api_key=api_key)
         self.model = model
-        self.stock = Stock()
         self.code = code
 
     def _load_system_prompt(self, filename: str, base_prompt = "Base on these meterial, Please give the advisor suggestions.") -> str:
@@ -65,8 +66,8 @@ class GeminiStockAdvisor:
     def _build_news_prompt(self, limit = 5):
         stock_name = self.stock_info["stock name"] if self.stock_info != None else ""
         if stock_name:
-            news = fetch_news_rss(f"{stock_name} stock", limit=limit)
-            news_prompt = format_news_for_ai(f"{stock_name} stock", news)
+            news = self.news.fetch_news_rss(f"{stock_name} stock", limit=limit)
+            news_prompt = self.news.format_news_for_ai(f"{stock_name} stock", news)
             return news_prompt
         return ""
 
