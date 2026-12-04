@@ -1,2 +1,4 @@
 
 .env
+services/__pycache__/
+output.md
