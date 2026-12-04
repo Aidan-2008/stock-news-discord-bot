@@ -1,25 +1,25 @@
 # stock-news-discord-bot
-An LLM powered Discord bot that acts as a stock advisor, which help users think through what to do next with a stock.
+An LLM-powered Discord bot that helps users analyze stocks by combining financial data and company-related news, providing insights to support their investment decisions.
 
 
 > ## **Disclaimer**
->This project is for **Informational** and **Eduactional** purposes only. Please always do your own research before making any investment decision.
+>This project is for **informational** and **eduactional** purposes only. Please always do your own research before making any investment decision.
 
 ---
 
 ### Why make this project
 
-Why I make this project is because my science project in high school is using only stock information (open, close, high, low, volume) to train a model to predict the future stock price, but the result didn't match my expection.
+My previous science project in high school is training a machine learning model based on the stock's open, close, high, low and volume (OHLCV), but the result didn't match my expectations.
 
-And now I have this chance to challenge again, then I decide to do this project with another method.
+With this project, I want to solve the problem from another perspective. Instead of using only historical data to predict future price, I decide to use LLMs to provide the stock analysis, and see if LLMs can get a better result or not.
 
 ### Usage
-- Help making decisions with stock.
+- Help users analyze stocks and think through potential investment decisions.
 
 ### Features
-- **Stock price**: Use [yfinance](https://github.com/ranaroussi/yfinance) to get stock informations.
-- **News**: Use news.google.com/rss to scrap news about the company.
-- **LLMs**: Giving this two information to LLMs ([Gemini-3.8-flash](https://aistudio.google.com/docs/models/gemini-3.8-flash)) to generate the investment recommendation.
+- **Stock Data**: Retrieve stock information using [yfinance](https://github.com/ranaroussi/yfinance).
+- **News Retrieval**: Collect company-related news using Google News RSS feeds.
+- **LLMs Analysis**: Combine stock data and relevant news to generate investment insights using LLMs ([Gemini-3.8-flash](https://aistudio.google.com/docs/models/gemini-3.8-flash)).
 
 ### Project Structure
 ```text
