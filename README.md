@@ -29,6 +29,7 @@ stock-news-discord-bot/
 | |-news_scraper.py
 | --stock_api.py
 |-main.py
+|-bot.py
 --system_prompt.txt
 ```
 
@@ -37,7 +38,7 @@ stock-news-discord-bot/
 - [x] Get stock news
 - [x] Connect with Gemini API
 - [x] Add README.md
-- [ ] Connect to Discord bot
+- [x] Connect to Discord bot
 
 
-< Last change time: 2026/12/4 >
+< Last change time: 2026/12/5 >

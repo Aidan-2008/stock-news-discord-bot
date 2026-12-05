@@ -76,7 +76,7 @@ class GeminiStockAdvisor:
         system_prompt = self._load_system_prompt("system_prompt.txt")
         stock_prompt = self._build_stock_prompt(self.code)
         news_prompt = self._build_news_prompt()
-        return system_prompt + "\n\n" + stock_prompt + "\n\n" + news_prompt
+        return system_prompt + "\n\n" + stock_prompt + "\n\n" + news_prompt if stock_prompt != "" else ""
     
     def _single_request(self, prompt: str) -> str | bool:
         try:
@@ -102,10 +102,12 @@ class GeminiStockAdvisor:
             print(f"An error occur: <{e}>")
             return False
 
-    def request_with_retry(self, prompt: str, retries: int = 0, max_retry: int = 3):
+    def request_with_retry(self, prompt: str, retries: int = 0, max_retry: int = 3) -> str:
+        if prompt == "":
+            return "Cannot find Corresponding stock"
         if retries >= max_retry:
             print("Failed to generate.")
-            return ""
+            return "Failed to generate"
         sleep(2**retries - 1)
         print(f"Try get answer. Attemp {retries+1}")
         response = self._single_request(prompt=prompt)
