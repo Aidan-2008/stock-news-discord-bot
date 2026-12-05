@@ -23,7 +23,7 @@ class NewsScraper:
                 "source": source,
                 "link": entry.get("link", ""),
             })
-    
+        print("Get stock news.")
         return articles
 
 

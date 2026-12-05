@@ -56,6 +56,8 @@ class Stock:
             vol_ratio = (last_vol/avg_vol) if avg_vol else 0.0
             start_date = _format_date(self.history.index[0])
             end_date = _format_date(self.history.index[-1])
+
+            print("Get stock info.")
             return {"stock name": self.name,
                     "code": self.code,
                     "start": start_close,

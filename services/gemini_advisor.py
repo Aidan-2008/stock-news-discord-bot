@@ -107,7 +107,7 @@ class GeminiStockAdvisor:
             print("Failed to generate.")
             return ""
         sleep(2**retries - 1)
-        print(f"Attemp {retries+1}")
+        print(f"Try get answer. Attemp {retries+1}")
         response = self._single_request(prompt=prompt)
         if response:
             return response
