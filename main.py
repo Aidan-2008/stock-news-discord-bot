@@ -10,9 +10,15 @@ def advise(stock: str = ""):
     gsa.write(response)
     return response
 
-def top(signal: str = "topgainers"):
+def top(signal: str = "topgainers", limit: int = 10):
+    
+    limit = max(limit, 1)
+    limit = min(limit, 20)
+        
     finviz = FinvizScraper()
-    data = finviz.get(signal=signal, limit=10)
+    data = finviz.get(signal=signal, limit=limit)
+    if data == []:
+        return "Not found."
     response = [
         f"{"Ticker":<7}{"Company":<40}{"price":>6}{"change":>9}{"volume":>11}",
     ]

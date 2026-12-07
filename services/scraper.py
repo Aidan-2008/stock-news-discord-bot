@@ -55,7 +55,8 @@ class FinvizScraper:
         }
     
         res = requests.get(url, headers=headers, timeout=10)
-        res.raise_for_status()
+        if res.status_code != 200:
+            return []
     
         match = re.search(r'\{"text"[^\]]+\}\}', res.text)
         if not match:

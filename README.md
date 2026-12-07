@@ -3,7 +3,7 @@ An LLM-powered Discord bot that helps users analyze stocks by combining financia
 
 
 > ## **Disclaimer**
->This project is for **informational** and **eduactional** purposes only. Please always do your own research before making any investment decision.
+>This project is for **informational** and **educational** purposes only. Please always do your own research before making any investment decision.
 
 ---
 
@@ -19,7 +19,7 @@ With this project, I want to solve the problem from another perspective. Instead
 ### Features
 - **Stock Data**: Retrieve stock information using [yfinance](https://github.com/ranaroussi/yfinance).
 - **News Retrieval**: Collect company-related news using Google News RSS feeds.
-- **LLMs Analysis**: Combine stock data and relevant news to generate investment insights using LLMs ([Gemini-3.8-flash](https://aistudio.google.com/docs/models/gemini-3.8-flash)).
+- **LLM Analysis**: Combine stock data and relevant news to generate investment insights using LLMs ([Gemini-3.8-flash](https://aistudio.google.com/docs/models/gemini-3.8-flash)).
 - **Ranking**: Rank stocks from Finviz.
 
 ### Command
@@ -27,6 +27,7 @@ With this project, I want to solve the problem from another perspective. Instead
   - ticker (Enter a stock ticker, such as AAPL, NVDA)
 - **/top** (Get top stocks from Finviz)
   - signal (Signal name, e.g. topgainers, toplosers, mostactive)
+  - limit (Maximum size, more than 1 and less than 20)
 
 ### Project Structure
 ```text

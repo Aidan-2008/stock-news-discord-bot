@@ -56,11 +56,12 @@ async def stock(interaction: discord.Interaction, ticker: str):
 
 @bot.tree.command(name="top", description="Get top stocks from Finviz")
 @app_commands.describe(signal="Signal name, e.g. topgainers, toplosers, mostactive")
-async def top_command(interaction: discord.Interaction, signal: str = "topgainers"):
+@app_commands.describe(limit="Maximum size, more than 1 and less than 20")
+async def top_command(interaction: discord.Interaction, signal: str = "topgainers", limit: int = 10):
     await interaction.response.defer(thinking=True)
 
     try:
-        content = await asyncio.to_thread(top, signal)
+        content = await asyncio.to_thread(top, signal, limit)
         await interaction.followup.send(f"```text\n{content}\n```")
     except Exception as e:
         await interaction.followup.send(f"An error occur: <{type(e).__name__}: {e}>")    
