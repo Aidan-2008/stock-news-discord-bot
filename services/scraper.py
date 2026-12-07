@@ -1,5 +1,10 @@
 from urllib.parse import quote
 import feedparser
+import json
+import re
+import requests
+
+
 
 class NewsScraper:
     def __init__(self) -> None:
@@ -38,8 +43,45 @@ class NewsScraper:
             lines.append(f"{idx}. {item['title']}{src}{pub}")
         return "\n".join(lines)
 
+class FinvizScraper:
 
-# if __name__ == "__main__":
-#     news = fetch_news_rss("NVDA stock", limit=5)
-#     prompt_text = format_news_for_ai("NVDA stock", news)
-#     print(prompt_text)
+    def __init__(self) -> None:
+        pass
+
+    def get(self, signal: str = "topgainers", limit: int = 10):
+        url = f"https://finviz.com/screener/stocks.ashx?v=111&s=ta_{signal}"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        }
+    
+        res = requests.get(url, headers=headers, timeout=10)
+        res.raise_for_status()
+    
+        match = re.search(r'\{"text"[^\]]+\}\}', res.text)
+        if not match:
+            return []
+    
+        stocks = json.loads(f"[{match.group(0)}]")
+        results = []
+    
+        for item in stocks[:limit]:
+            text = item.get("text", {})
+            nums = item.get("numbers", {})
+            price = nums.get("price")
+            change = nums.get("change")
+            volume = nums.get("volume")
+    
+            results.append({
+                "ticker": text.get("ticker"),
+                "company": text.get("company"),
+                "price": round(price, 2) if price is not None else None,
+                "change": f"{change:.2f}%" if change is not None else None,
+                "volume": volume if volume is not None else None
+            })
+    
+        return results
+
+
+if __name__ == "__main__":
+    f = FinvizScraper()
+    print(f.get())

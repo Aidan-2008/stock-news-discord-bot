@@ -3,7 +3,7 @@ import asyncio
 import discord
 from discord import app_commands
 from dotenv import load_dotenv
-from main import main
+from main import advise, top
 
 load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
@@ -34,7 +34,7 @@ async def stock(interaction: discord.Interaction, ticker: str):
 
     try:
         # 放到背景執行緒跑，避免卡住 Bot
-        content = await asyncio.to_thread(main, ticker.strip().upper())
+        content = await asyncio.to_thread(advise, ticker.strip().upper())
 
         # 如果你的程式是寫入 output.md 且沒回傳內容，可改用下面兩行：
         # with open("output.md", "r", encoding="utf-8") as f:
@@ -52,6 +52,18 @@ async def stock(interaction: discord.Interaction, ticker: str):
             )
     except Exception as e:
         await interaction.followup.send(f"An error occur: <{type(e).__name__}: {e}>")
+
+
+@bot.tree.command(name="top", description="Get top stocks from Finviz")
+@app_commands.describe(signal="Signal name, e.g. topgainers, toplosers, mostactive")
+async def top_command(interaction: discord.Interaction, signal: str = "topgainers"):
+    await interaction.response.defer(thinking=True)
+
+    try:
+        content = await asyncio.to_thread(top, signal)
+        await interaction.followup.send(f"```text\n{content}\n```")
+    except Exception as e:
+        await interaction.followup.send(f"An error occur: <{type(e).__name__}: {e}>")    
 
 
 bot.run(TOKEN)
