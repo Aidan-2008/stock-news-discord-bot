@@ -20,6 +20,13 @@ With this project, I want to solve the problem from another perspective. Instead
 - **Stock Data**: Retrieve stock information using [yfinance](https://github.com/ranaroussi/yfinance).
 - **News Retrieval**: Collect company-related news using Google News RSS feeds.
 - **LLMs Analysis**: Combine stock data and relevant news to generate investment insights using LLMs ([Gemini-3.8-flash](https://aistudio.google.com/docs/models/gemini-3.8-flash)).
+- **Ranking**: Rank stocks from Finviz.
+
+### Command
+- **/stock** (Stock Price and News Inquiry with AI Analysis)
+  - ticker (Enter a stock ticker, such as AAPL, NVDA)
+- **/top** (Get top stocks from Finviz)
+  - signal (Signal name, e.g. topgainers, toplosers, mostactive)
 
 ### Project Structure
 ```text
@@ -39,6 +46,7 @@ stock-news-discord-bot/
 - [x] Connect with Gemini API
 - [x] Add README.md
 - [x] Connect to Discord bot
+- [x] Add Top command 
 
 
-< Last change time: 2026/12/5 >
+< Last change time: 2026/12/7 >

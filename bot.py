@@ -28,7 +28,7 @@ async def on_ready():
 
 
 @bot.tree.command(name="stock", description="Stock Price and News Inquiry with AI Analysis")
-@app_commands.describe(ticker="Enter a stock ticker, such as AAPL, NVDA, or 2330.TW")
+@app_commands.describe(ticker="Enter a stock ticker, such as AAPL, NVDA")
 async def stock(interaction: discord.Interaction, ticker: str):
     await interaction.response.defer(thinking=True)
 
