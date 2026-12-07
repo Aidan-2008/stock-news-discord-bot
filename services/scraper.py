@@ -1,3 +1,4 @@
+from bs4 import BeautifulSoup
 from urllib.parse import quote
 import feedparser
 import json
@@ -57,8 +58,9 @@ class FinvizScraper:
         res = requests.get(url, headers=headers, timeout=10)
         if res.status_code != 200:
             return []
-    
-        match = re.search(r'\{"text"[^\]]+\}\}', res.text)
+        soup = BeautifulSoup(res.text, "html.parser")
+        text = str(soup)
+        match = re.search(r'\{"text"[^\]]+\}\}', text)
         if not match:
             return []
     
