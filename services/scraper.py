@@ -58,8 +58,11 @@ class FinvizScraper:
         res = requests.get(url, headers=headers, timeout=10)
         if res.status_code != 200:
             return []
+        # with open("test.txt", "w") as f:
+        #     f.write(res.text)
         soup = BeautifulSoup(res.text, "html.parser")
-        text = str(soup)
+        text = str(soup.find_all("script"))
+        # text = str(soup)
         match = re.search(r'\{"text"[^\]]+\}\}', text)
         if not match:
             return []
