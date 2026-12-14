@@ -2,6 +2,7 @@ import os
 import asyncio
 import discord
 from discord import app_commands
+from discord.app_commands import Choice
 from dotenv import load_dotenv
 from main import advise, top
 
@@ -39,30 +40,50 @@ async def stock(interaction: discord.Interaction, ticker: str):
         # 如果你的程式是寫入 output.md 且沒回傳內容，可改用下面兩行：
         # with open("output.md", "r", encoding="utf-8") as f:
         #     content = f.read()
-
-        if len(content) <= 2000:
-            await interaction.followup.send(content=content)
-        else:
-            # 超過 2000 字就用檔案附件送出，避免 Discord 報字數上限錯誤
-            with open("output.md", "w", encoding="utf-8") as f:
-                f.write(content)
-            await interaction.followup.send(
-                content=f"**{ticker.upper()}** Analysis complete (the content is quite lengthy; please refer to the attachment): ",
-                file=discord.File("output.md"),
-            )
+        with open("output.md", "w", encoding="utf-8") as f:
+            f.write(content)
+        await interaction.followup.send(
+            content=f"**{ticker.upper()}** Analysis complete (please refer to the attachment): ",
+            file=discord.File("output.md"),
+        )
     except Exception as e:
         await interaction.followup.send(f"An error occur: <{type(e).__name__}: {e}>")
 
 
 @bot.tree.command(name="top", description="Get top stocks from Finviz")
 @app_commands.describe(signal="Signal name, e.g. topgainers, toplosers, mostactive")
+@app_commands.choices(signal = [ 
+    Choice(name="topgainers", value=1), 
+    Choice(name="toplosers", value=2),
+    Choice(name="newhigh", value=3),
+    Choice(name="newlow", value=4),
+    Choice(name="mostvolatile", value=5),
+    Choice(name="mostactive", value=6),
+    Choice(name="unusualvolume", value=7),
+    Choice(name="overbought", value=8),
+    Choice(name="oversold", value=9),
+])
 @app_commands.describe(limit="Maximum size, more than 1 and less than 20")
-async def top_command(interaction: discord.Interaction, signal: str = "topgainers", limit: int = 10):
+async def top_command(interaction: discord.Interaction, signal: Choice[int], limit: app_commands.Range[int, 1, 20] = 10):
+    # signals = [ 
+    #     "topgainers", "toplosers", "newhigh", "newlow", "mostvolatile", 
+    #     "mostactive", "unusualvolume", "overbought", "oversold",
+    # ]
+    
     await interaction.response.defer(thinking=True)
-
+    # signal = signal.lower()
+    # if signal not in signals:
+    #     await interaction.followup.send(f"Error: <{signal} is not usable>")
+    #     return
+    
     try:
-        content = await asyncio.to_thread(top, signal, limit)
-        await interaction.followup.send(f"```text\n{content}\n```")
+        content = await asyncio.to_thread(top, signal.name, limit)
+        with open("rank.md", mode="w", encoding="utf-8") as f:
+            f.write(content)
+        await interaction.followup.send(
+            content=f"**{signal.name.title()}** Rank complete (please refer to the attachment): ",
+            file=discord.File("rank.md"),
+        )
     except Exception as e:
         await interaction.followup.send(f"An error occur: <{type(e).__name__}: {e}>")    
 

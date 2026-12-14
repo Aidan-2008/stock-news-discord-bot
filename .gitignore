@@ -5,3 +5,4 @@ output.md
 .venv/
 __pycache__/
 test.txt
+rank.md

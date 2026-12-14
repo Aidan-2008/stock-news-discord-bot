@@ -19,11 +19,17 @@ def top(signal: str = "topgainers", limit: int = 10):
     data = finviz.get(signal=signal, limit=limit)
     if data == []:
         return "Not found."
+    # response = [
+    #     f"{"Ticker":<7}{"Company":<40}{"price":>6}{"change":>9}{"volume":>11}",
+    # ]
+    # for each in data:
+    #     response.append(f"{each["ticker"]:<7}{each["company"][:39]:<40}{each["price"]:>6}{each["change"]:>9}{each["volume"]:>11}")
     response = [
-        f"{"Ticker":<7}{"Company":<40}{"price":>6}{"change":>9}{"volume":>11}",
+        f"| {"Ticker"} | {"Company"} | {"Price"} | {"Change"} | {"Volume"} |",
+        f"| :--- | :--- | ---: | ---: | ---: |"
     ]
     for each in data:
-        response.append(f"{each["ticker"]:<7}{each["company"][:39]:<40}{each["price"]:>6}{each["change"]:>9}{each["volume"]:>11}")
+        response.append(f"| {each["ticker"]} | {each["company"]} | {each["price"]} | {each["change"]} | {each["volume"]} |")
 
     return "\n".join(response)
     
